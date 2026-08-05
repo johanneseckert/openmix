@@ -4,6 +4,12 @@ import { GamepadManager } from './gamepad.js';
 import { computeBandPeaks, drawZoom, drawOverview, setWavePalette } from './waveform.js';
 import { MidiManager, MIDI_ACTIONS_DECK, MIDI_ACTIONS_GLOBAL } from './midi.js';
 import { gridIndexFracAt, gridTimeAtIndex, gridPeriodAt, setGlobalGridOffset, getGlobalGridOffset } from './engine.js';
+import { t, getLang, setLang, applyStaticTranslations } from './i18n.js';
+
+// Traduit tout ce qui porte data-i18n / data-i18n-title / data-i18n-placeholder
+// avant même de construire le reste de l'interface (decks, mixer…), pour que
+// tout démarre déjà dans la bonne langue, sans flash de texte français.
+applyStaticTranslations();
 
 const DECK_COLORS = ['#39c2ff', '#ff9f43', '#5fe08a', '#ff6b9d'];
 
@@ -5778,6 +5784,14 @@ document.getElementById('btn-close-help').addEventListener('click', toggleHelp);
 
 // --- Paramètres : palette, sortie audio, micros, télécommande ---
 const settingsOverlay = document.getElementById('settings-overlay');
+
+// --- Langue ---
+const setLangSelect = document.getElementById('set-lang');
+setLangSelect.value = getLang();
+setLangSelect.addEventListener('change', (e) => {
+  setLang(e.target.value);
+  flashStatus(t('settings_language') + ' : ' + (e.target.value === 'fr' ? 'Français' : 'English'));
+});
 
 function invalidateWaves() {
   deckUI.forEach((ui) => {

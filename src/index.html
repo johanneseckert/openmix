@@ -94,85 +94,92 @@
 
     <div id="settings-overlay" class="hidden">
       <div id="settings-panel">
-        <h2>Paramètres</h2>
+        <h2 data-i18n="settings">Paramètres</h2>
         <div class="set-row">
-          <label>Analyse — plage BPM (comme Rekordbox)</label>
-          <div class="set-inline">
-            <select id="set-bpmrange">
-              <option value="68-135">68 – 135 (house, hip-hop)</option>
-              <option value="85-170" selected>85 – 170 (défaut — octave intelligent inclus)</option>
-              <option value="100-200">100 – 200 (hard techno, hardcore)</option>
-            </select>
-            <button id="set-reanalyze" title="Ré-analyse tous les morceaux avec la plage choisie">🔄 Tout ré-analyser</button>
-            <button id="set-rbimport" title="Récupère les grilles de battements calculées par Rekordbox sur ce PC (correspondance par nom de fichier)">🎚 Grilles Rekordbox</button>
-          </div>
-          <div class="set-inline" style="margin-top:6px">
-            <span class="set-info">Décalage global de grille (ms) :</span>
-            <input type="number" id="set-gridoffset" min="-60" max="60" step="1" value="0" style="width:64px">
-            <span class="set-info">— si les traits sont toujours un poil avant/après les kicks</span>
-          </div>
-        </div>
-        <div class="set-row">
-          <label>Comportement</label>
-          <div class="set-inline"><input type="checkbox" id="set-autostems" checked> <span class="set-info">Préparer les stems automatiquement au chargement</span></div>
-          <div class="set-inline"><input type="checkbox" id="set-snaprelease" checked> <span class="set-info">Recaler sur la grille au lâcher du scratch</span></div>
-          <div class="set-inline"><span class="set-info">Taille des vagues :</span>
-            <select id="set-wavesize">
-              <option value="normal">Normale</option>
-              <option value="grand">Grande</option>
-            </select>
-          </div>
-        </div>
-        <div class="set-row">
-          <label>Couleurs de la forme d'onde</label>
-          <select id="set-palette">
-            <option value="club">Club (basses bleues, médiums ambre, aigus blancs)</option>
-            <option value="rgb">RGB (graves rouges, médiums verts, aigus bleus)</option>
-            <option value="blueorange">Bleu / Orange (mélange doux)</option>
-            <option value="neon">Néon (rose / vert / bleu)</option>
-            <option value="mono">Mono (gris clair)</option>
+          <label data-i18n="settings_language">Langue</label>
+          <select id="set-lang">
+            <option value="en">English</option>
+            <option value="fr">Français</option>
           </select>
         </div>
         <div class="set-row">
-          <label>Sortie audio du mix</label>
-          <select id="set-output"><option value="">Sortie par défaut</option></select>
+          <label data-i18n="settings_bpm_analysis">Analyse — plage BPM (comme Rekordbox)</label>
+          <div class="set-inline">
+            <select id="set-bpmrange">
+              <option value="68-135" data-i18n="bpmrange_68_135">68 – 135 (house, hip-hop)</option>
+              <option value="85-170" selected data-i18n="bpmrange_85_170">85 – 170 (défaut — octave intelligent inclus)</option>
+              <option value="100-200" data-i18n="bpmrange_100_200">100 – 200 (hard techno, hardcore)</option>
+            </select>
+            <button id="set-reanalyze" data-i18n="reanalyze_all" data-i18n-title="reanalyze_all_title">🔄 Tout ré-analyser</button>
+            <button id="set-rbimport" data-i18n="rekordbox_grids" data-i18n-title="rekordbox_grids_title">🎚 Grilles Rekordbox</button>
+          </div>
+          <div class="set-inline" style="margin-top:6px">
+            <span class="set-info" data-i18n="grid_offset_label">Décalage global de grille (ms) :</span>
+            <input type="number" id="set-gridoffset" min="-60" max="60" step="1" value="0" style="width:64px">
+            <span class="set-info" data-i18n="grid_offset_hint">— si les traits sont toujours un poil avant/après les kicks</span>
+          </div>
         </div>
         <div class="set-row">
-          <label>Micros détectés</label>
+          <label data-i18n="settings_behavior">Comportement</label>
+          <div class="set-inline"><input type="checkbox" id="set-autostems" checked> <span class="set-info" data-i18n="autostems_label">Préparer les stems automatiquement au chargement</span></div>
+          <div class="set-inline"><input type="checkbox" id="set-snaprelease" checked> <span class="set-info" data-i18n="snaprelease_label">Recaler sur la grille au lâcher du scratch</span></div>
+          <div class="set-inline"><span class="set-info" data-i18n="wavesize_label">Taille des vagues :</span>
+            <select id="set-wavesize">
+              <option value="normal" data-i18n="wavesize_normal">Normale</option>
+              <option value="grand" data-i18n="wavesize_large">Grande</option>
+            </select>
+          </div>
+        </div>
+        <div class="set-row">
+          <label data-i18n="waveform_colors">Couleurs de la forme d'onde</label>
+          <select id="set-palette">
+            <option value="club" data-i18n="palette_club">Club (basses bleues, médiums ambre, aigus blancs)</option>
+            <option value="rgb" data-i18n="palette_rgb">RGB (graves rouges, médiums verts, aigus bleus)</option>
+            <option value="blueorange" data-i18n="palette_blueorange">Bleu / Orange (mélange doux)</option>
+            <option value="neon" data-i18n="palette_neon">Néon (rose / vert / bleu)</option>
+            <option value="mono" data-i18n="palette_mono">Mono (gris clair)</option>
+          </select>
+        </div>
+        <div class="set-row">
+          <label data-i18n="audio_output">Sortie audio du mix</label>
+          <select id="set-output"><option value="" data-i18n="default_output">Sortie par défaut</option></select>
+        </div>
+        <div class="set-row">
+          <label data-i18n="mics_detected">Micros détectés</label>
           <div id="set-mics" class="set-info">—</div>
         </div>
         <div class="set-row">
-          <label>Contrôleur MIDI (DDJ et toute platine USB)</label>
-          <div id="midi-device" class="set-info">Aucun contrôleur détecté — branche ta platine, elle apparaîtra ici</div>
+          <label data-i18n="midi_controller">Contrôleur MIDI (DDJ et toute platine USB)</label>
+          <div id="midi-device" class="set-info" data-i18n="no_midi_device">Aucun contrôleur détecté — branche ta platine, elle apparaîtra ici</div>
           <div class="set-inline" style="margin-top:6px">
             <select id="midi-deck-sel">
-              <option value="0">Deck 1</option>
-              <option value="1">Deck 2</option>
-              <option value="2">Deck 3</option>
-              <option value="3">Deck 4</option>
-              <option value="g">Global</option>
+              <option value="0" data-i18n="deck_1">Deck 1</option>
+              <option value="1" data-i18n="deck_2">Deck 2</option>
+              <option value="2" data-i18n="deck_3">Deck 3</option>
+              <option value="3" data-i18n="deck_4">Deck 4</option>
+              <option value="g" data-i18n="global">Global</option>
             </select>
-            <span class="set-info">Clique 🎯 puis bouge le contrôle physique à associer</span>
+            <span class="set-info" data-i18n="midi_learn_hint">Clique 🎯 puis bouge le contrôle physique à associer</span>
           </div>
           <div id="midi-learn-table"></div>
         </div>
         <div class="set-row">
-          <label>Télécommande téléphone (même WiFi)</label>
+          <label data-i18n="phone_remote">Télécommande téléphone (même WiFi)</label>
           <div class="set-inline">
-            <button id="set-remote">Activer</button>
+            <button id="set-remote" data-i18n="activate">Activer</button>
             <span id="set-remote-url" class="set-info"></span>
           </div>
         </div>
-        <button id="btn-close-settings">Fermer</button>
+        <button id="btn-close-settings" data-i18n="close">Fermer</button>
       </div>
     </div>
 
     <div id="help-overlay" class="hidden">
       <div id="help-panel">
-        <h2>Commandes manette</h2>
+        <h2 data-i18n="help_title">Commandes manette</h2>
         <table id="help-table"></table>
-        <p class="help-note">Croix / Rond / Carré / Triangle sur PlayStation — A / B / X / Y sur Xbox (détection automatique).</p>
-        <button id="btn-close-help">Fermer</button>
+        <p class="help-note" data-i18n="help_note">Croix / Rond / Carré / Triangle sur PlayStation — A / B / X / Y sur Xbox (détection automatique).</p>
+        <button id="btn-close-help" data-i18n="close">Fermer</button>
       </div>
     </div>
   </div>
