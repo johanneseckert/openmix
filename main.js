@@ -49,7 +49,9 @@ function createWindow() {
       : (e && typeof e.message === 'string' ? e.message : String(args[0] ?? ''));
     const lvl = typeof args[0] === 'number' ? args[0] : (e && e.level) || 0;
     if (lvl >= 2 || /error|Erreur|TypeError|ReferenceError/i.test(msg) || msg.startsWith('[midi]')) {
-      console.log(`[renderer] ${msg}`);
+      const line = args[2];
+      const source = args[3];
+      console.log(`[renderer] ${msg}${source ? ` (${source}:${line})` : ''}`);
     }
   });
 
@@ -555,17 +557,25 @@ ipcMain.handle('stems-separate', async (_e, trackPath) => {
 
     await fsp.mkdir(finalDir, { recursive: true });
     const tmpOut = path.join(outRoot, `tmp-${hash}`);
-    const result = await new Promise((resolve) => {
-      const p = spawn('python', ['-m', 'demucs', '-n', 'htdemucs', '-o', tmpOut, trackPath], { windowsHide: true });
+    // macOS/Linux n'ont généralement que « python3 » (pas « python ») ; Windows
+    // a en général « python ». On essaie python3 d'abord, puis python en repli.
+    const pythonCandidates = process.platform === 'win32' ? ['python', 'python3'] : ['python3', 'python'];
+    const runWith = (cmd) => new Promise((resolve) => {
+      const p = spawn(cmd, ['-m', 'demucs', '-n', 'htdemucs', '-o', tmpOut, trackPath], { windowsHide: true });
       // PRIORITÉ BASSE : Demucs ne doit JAMAIS voler le CPU de l'audio en
       // cours — sinon le son grésille et la manette répond avec des secondes
       // de retard pendant la séparation
       try { require('os').setPriority(p.pid, 19); } catch { /* déjà mort */ }
       let err = '';
       p.stderr.on('data', (d) => { err += d; });
-      p.on('error', () => resolve({ code: -1, err: 'python introuvable' }));
+      p.on('error', () => resolve({ code: -1, err: 'introuvable', notFound: true }));
       p.on('close', (code) => resolve({ code, err }));
     });
+    let result = { code: -1, notFound: true };
+    for (const cmd of pythonCandidates) {
+      result = await runWith(cmd);
+      if (!result.notFound) break;
+    }
     if (result.code !== 0) {
       return {
         ok: false,

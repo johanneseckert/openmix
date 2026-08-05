@@ -1,24 +1,25 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://*.sndcdn.com">
   <title>OpenMix</title>
   <link rel="stylesheet" href="styles.css">
+  <script src="js/platform.js"></script>
 </head>
 <body>
   <div id="app">
     <header id="topbar">
       <div id="logo">OPEN<span>MIX</span></div>
       <i class="tb-sep"></i>
-      <button id="btn-deckcount" title="Basculer entre 2 et 4 decks">4 DECKS</button>
-      <button id="btn-rec" title="Enregistrer le mix dans un fichier">REC</button>
+      <button id="btn-deckcount" data-i18n="label_4decks" data-i18n-title="toggle_deckcount">4 DECKS</button>
+      <button id="btn-rec" data-i18n-title="save_mix">REC</button>
       <span id="rec-time" class="hidden">0:00</span>
       <i class="tb-sep"></i>
-      <div id="midi-status" class="pad-off">Aucun contrôleur</div>
-      <div id="pad-status" class="pad-off">Aucune manette</div>
-      <button id="btn-settings" title="Paramètres">⚙</button>
-      <button id="btn-help" title="Aide manette et raccourcis">?</button>
+      <div id="midi-status" class="pad-off" data-i18n="no_controller">Aucun contrôleur</div>
+      <div id="pad-status" class="pad-off" data-i18n="no_gamepad">Aucune manette</div>
+      <button id="btn-settings" data-i18n-title="settings">⚙</button>
+      <button id="btn-help" data-i18n-title="help">?</button>
     </header>
 
     <section id="fxbar"></section>
@@ -26,9 +27,9 @@
     <section id="waves">
       <div id="wave-playhead"></div>
       <div id="wave-zoom-ctl">
-        <button id="wz-scratch" title="Scratch sonore : 🔊 on entend le son en déplaçant la piste, 🔇 silencieux jusqu'au lâcher">🔊</button>
-        <button id="wz-out" title="Dézoomer (molette)">−</button>
-        <button id="wz-in" title="Zoomer (molette)">+</button>
+        <button id="wz-scratch" data-i18n-title="scratch_sound">🔊</button>
+        <button id="wz-out" data-i18n-title="zoom_out">−</button>
+        <button id="wz-in" data-i18n-title="zoom_in">+</button>
       </div>
     </section>
 
@@ -43,34 +44,34 @@
     <section id="library">
       <div id="lib-toolbar">
         <div id="lib-tabs">
-          <button id="tab-local" class="tab on">💻 Fichiers</button>
-          <button id="tab-sc" class="tab">☁️ SoundCloud</button>
-          <button id="tab-hist" class="tab">🕘 Historique</button>
-          <button id="tab-pl" class="tab">Playlists</button>
+          <button id="tab-local" class="tab on" data-i18n="tab_files">💻 Fichiers</button>
+          <button id="tab-sc" class="tab" data-i18n="tab_soundcloud">☁️ SoundCloud</button>
+          <button id="tab-hist" class="tab" data-i18n="tab_history">🕘 Historique</button>
+          <button id="tab-pl" class="tab" data-i18n="tab_playlists">Playlists</button>
         </div>
         <div id="pl-bar" class="hidden">
-          <button id="btn-pl-back" class="hidden" title="Retour aux playlists">⬅</button>
-          <button id="btn-pl-new">➕ Nouvelle</button>
-          <button id="btn-pl-import" title="Importer les playlists d'un export Rekordbox (Fichier → Exporter la collection au format xml)">⬇ Rekordbox XML</button>
-          <button id="btn-pl-play" class="hidden" title="Premier titre sur le deck actif, le reste dans la file d'attente">▶ Jouer sur deck actif</button>
+          <button id="btn-pl-back" class="hidden" data-i18n-title="back_to_playlists">⬅</button>
+          <button id="btn-pl-new" data-i18n="new_playlist">➕ Nouvelle</button>
+          <button id="btn-pl-import" data-i18n="import_rekordbox_label" data-i18n-title="import_rekordbox_title">⬇ Rekordbox XML</button>
+          <button id="btn-pl-play" class="hidden" data-i18n="play_active_deck_label" data-i18n-title="play_active_deck_title">▶ Jouer sur deck actif</button>
         </div>
-        <button id="btn-folder">📁 Dossier musiques</button>
+        <button id="btn-folder" data-i18n="music_folder">📁 Dossier musiques</button>
         <div id="sc-bar" class="hidden">
-          <button id="btn-sc-back" class="hidden" title="Revenir à la liste des playlists">⬅</button>
-          <button id="btn-sc-login">Se connecter</button>
-          <button id="btn-sc-mine" class="hidden">Mes playlists</button>
-          <input id="sc-url" type="text" placeholder="…ou colle un lien playlist / profil" spellcheck="false">
-          <button id="btn-sc-load">Charger</button>
+          <button id="btn-sc-back" class="hidden" data-i18n-title="back_to_playlist_list">⬅</button>
+          <button id="btn-sc-login" data-i18n="login">Se connecter</button>
+          <button id="btn-sc-mine" class="hidden" data-i18n="my_playlists">Mes playlists</button>
+          <input id="sc-url" type="text" data-i18n-placeholder="sc_url_placeholder" placeholder="…ou colle un lien playlist / profil" spellcheck="false">
+          <button id="btn-sc-load" data-i18n="load">Charger</button>
         </div>
-        <input id="lib-search" type="text" placeholder="Rechercher…" spellcheck="false">
-        <span id="lib-status">Choisis ton dossier de musiques pour commencer</span>
+        <input id="lib-search" type="text" data-i18n-placeholder="search_placeholder" placeholder="Rechercher…" spellcheck="false">
+        <span id="lib-status" data-i18n="choose_music_folder">Choisis ton dossier de musiques pour commencer</span>
       </div>
       <div id="lib-content">
         <div id="lib-tree"></div>
         <div id="lib-list-wrap">
           <table id="lib-table">
             <thead>
-              <tr><th class="col-num">#</th><th class="col-prev">Aperçu</th><th>Titre</th><th class="col-artist">Artiste</th><th class="col-bpm">BPM</th><th class="col-dur">Durée</th></tr>
+              <tr><th class="col-num">#</th><th class="col-prev" data-i18n="col_preview">Aperçu</th><th data-i18n="col_title">Titre</th><th class="col-artist" data-i18n="col_artist">Artiste</th><th class="col-bpm">BPM</th><th class="col-dur" data-i18n="col_duration">Durée</th></tr>
             </thead>
             <tbody id="lib-body"></tbody>
           </table>
@@ -82,11 +83,11 @@
 
     <div id="prompt-overlay" class="hidden">
       <div id="prompt-panel">
-        <h3 id="prompt-title">Nom</h3>
+        <h3 id="prompt-title" data-i18n="prompt_default_title">Nom</h3>
         <input id="prompt-input" type="text" spellcheck="false">
         <div class="prompt-actions">
-          <button id="prompt-ok">OK</button>
-          <button id="prompt-cancel">Annuler</button>
+          <button id="prompt-ok" data-i18n="ok">OK</button>
+          <button id="prompt-cancel" data-i18n="cancel">Annuler</button>
         </div>
       </div>
     </div>
